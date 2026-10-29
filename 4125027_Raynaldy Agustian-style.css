@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #333333;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+}
+
+.layout {
+    display: grid;
+    min-height: 100vh;
+    gap: 20px; 
+    
+    grid-template-areas: 
+        "header header"
+        "nav nav"
+        "sidebar content"
+        "kontak kontak";
+    
+    grid-template-columns: 280px 1fr; 
+    grid-template-rows: auto auto 1fr auto;
+}
+
+header {
+    grid-area: header;
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 1.1em;
+}
+
+nav {
+    grid-area: nav;
+    background-color: #34495e;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 15px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+aside.sidebar {
+    grid-area: sidebar;
+    background-color: #ffffff;
+    border: 1px solid #dcdde1;
+    padding: 20px;
+    border-radius: 6px;
+    height: fit-content;
+}
+
+main.content {
+    grid-area: content;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #dcdde1;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.card:last-child {
+    margin-bottom: 0;
+}
+
+#kontak {
+    grid-area: kontak;
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+#kontak a {
+    color: #3498db;
+} 
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-areas: 
+            "header"
+            "nav"
+            "sidebar"
+            "content"
+            "kontak";
+        grid-template-columns: 1fr;
+    }
+}
