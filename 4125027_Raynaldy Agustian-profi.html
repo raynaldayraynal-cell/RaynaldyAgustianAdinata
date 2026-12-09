@@ -21,6 +21,7 @@
                     <li><a href="#riwayat-pendidikan">Riwayat Pendidikan</a></li>
                     <li><a href="#fakta-menarik">Fakta Menarik</a></li>
                     <li><a href="#multimedia">Multimedia</a></li>
+                    <li><a href="#latihan-js">Latihan JavaScript</a></li>
                     <li><a href="#kontak">Kontak</a></li>
                     <li><a href="#kirim-pesan">Kirim Pesan</a></li>
                 </ul>
@@ -29,24 +30,19 @@
             <aside id="fakta-menarik" class="sidebar">
                 <h2>Fakta Menarik Tentang Saya</h2>
                 <ul>
-                    <li>Sangat menyukai kopi saat menulis kode.</li>
+                    <li>Sangat Menyukai Kopi saat menulis kode.</li>
                     <li>Bisa Bermain alat musik Drum, Gitar, dan Bass.</li>
                     <li>Sering mendengarkan musik instrumental untuk menjaga fokus.</li>
                 </ul>
             </aside>
 
-            
             <main class="content">
 
                 <section id="tentang-saya" class="card">
                     <h2>Tentang Saya</h2>
-
-                    <img src="images/raynaldy.jpeg" alt="Foto profil Raynaldy sedang bermain gitar" style="max-width: 200px; height: auto;">
-
+                    <img src="images/raynaldy.jpeg" alt="Foto profil Raynaldy sedang bermain gitar" style="max-width: 250px; height: auto;">
                     <p>Halo! Saya adalah seorang mahasiswa Sistem Informasi yang sedang berfokus mempelajari pemrograman web dasar. Saya memiliki ketertarikan besar dalam membangun struktur halaman web yang rapih, mudah diakses, dan sesuai dengan standar HTML modern.</p>
-                   
-                    <p>Saat ini, saya sedang aktif mengikuti perkuliahan *pemrograman web dasar* untuk mengasah kemampuan pemrograman saya. Di waktu luang, saya suka membaca artikel teknologi, memecahkan teka-teki logika, dan mengeksplorasi berbagai trend teknologi terbaru.</p>
-
+                    <p>Saat ini, saya sedang aktif mengikuti perkuliahan <em>pemrograman web dasar</em> untuk mengasah kemampuan pemrograman saya. Di waktu luang, saya suka membaca artikel teknologi, memecahkan teka-teki logika, dan mengeksplorasi berbagai trend teknologi terbaru.</p>
                 </section>
 
                 <section id="keahlian" class="card">
@@ -84,10 +80,8 @@
                     </table>
                 </section>
 
-    
                 <section id="multimedia" class="card">
                     <h2>Multimedia</h2>
-                    
                     <div style="margin-bottom: 15px;">
                         <h3>Video Profil / Hobi</h3>
                         <video width="320" height="240" controls style="max-width: 100%;">
@@ -95,7 +89,6 @@
                             Browser Anda tidak mendukung pemutaran video.
                         </video>
                     </div>
-
                     <div>
                         <h3>Audio Musik Instrumental</h3>
                         <audio controls>
@@ -105,28 +98,57 @@
                     </div>
                 </section>
 
-        
+                <!-- Hasil Latihan JavaScript -->
+                <section id="latihan-js" class="card">
+                    <h2>Latihan JavaScript</h2>
+                    <p><small><em>(Buka Inspect Element &gt; Console di browser untuk melihat output console.log)</em></small></p>
+                    
+                    <div class="js-box">
+                        <strong>1. Penentu Grade:</strong>
+                        <p id="hasil-grade"></p>
+                    </div>
+
+                    <div class="js-box">
+                        <strong>2. Kalkulator Sederhana:</strong>
+                        <p id="hasil-kalkulator"></p>
+                    </div>
+
+                    <div class="js-box">
+                        <strong>3. Deret Angka Genap (1 - 20):</strong>
+                        <p id="hasil-genap"></p>
+                    </div>
+
+                    <div class="js-box">
+                        <strong>4. Hitung Mundur (10 - 1):</strong>
+                        <p id="hasil-mundur"></p>
+                    </div>
+                </section>
+
                 <section id="kirim-pesan" class="card">
                     <h2>Kirim Pesan</h2>
-                    <form action="#" method="POST">
-                        <div>
-                            <label for="nama">Nama Lengkap:</label><br>
-                            <input type="text" id="nama" name="nama" required style="width: 100%; padding: 8px; margin-top: 5px;">
+
+                    <p id="pesanSukses" class="success-message"></p>
+
+                    <form id="contactForm" action="#" method="POST" novalidate>
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap:</label>
+                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda">
+                            <span id="errorNama" class="error-message"></span>
                         </div>
-                        <br>
-                        <div>
-                            <label for="email">Email:</label><br>
-                            <input type="email" id="email" name="email" required style="width: 100%; padding: 8px; margin-top: 5px;">
+
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="contoh@email.com">
+                            <span id="errorEmail" class="error-message"></span>
                         </div>
-                        <br>
-                        <div>
-                            <label for="pesan">Pesan:</label><br>
-                            <textarea id="pesan" name="pesan" rows="4" required style="width: 100%; padding: 8px; margin-top: 5px;"></textarea>
+
+                        <div class="form-group">
+                            <label for="pesan">Pesan:</label>
+                            <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda (minimal 10 karakter)..."></textarea>
+                            <span id="errorPesan" class="error-message"></span>
                         </div>
-                        <br>
-                        <div>
-                            <button type="submit" style="padding: 10px 20px;">Kirim</button>
-                        </div>
+
+                        <button type="submit" class="btn-submit">Kirim</button>
                     </form>
                 </section>
 
@@ -143,5 +165,6 @@
 
         </div> 
         
+        <script src="script.js"></script>
     </body>
 </html>

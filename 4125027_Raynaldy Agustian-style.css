@@ -11,6 +11,7 @@ body {
     padding: 20px;
 }
 
+/* Grid utama untuk kerangka halaman */
 .layout {
     display: grid;
     min-height: 100vh;
@@ -22,53 +23,67 @@ body {
         "sidebar content"
         "kontak kontak";
     
-    grid-template-columns: 300px 1fr; 
+    grid-template-columns: 280px 1fr; 
     grid-template-rows: auto auto 1fr auto;
 }
 
+/* Flexbox pada Header untuk meratakan judul & subjudul di tengah secara vertikal dan horizontal */
 header {
     grid-area: header;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     background-color: #2c3e50;
     color: #ffffff;
-    padding: 20px;
+    padding: 25px 20px;
     text-align: center;
     border-radius: 6px;
 }
 
 header h1 {
     font-size: 2.5em;
-    margin-bottom: 5px;
+    margin: 0 0 8px 0;
 }
 
 header p {
     font-size: 1.1em;
+    margin: 0;
 }
 
+/* Flexbox pada Navigasi agar menu berjejer rapi dan otomatis turun baris (wrap) di layar kecil */
 nav {
     grid-area: nav;
     background-color: #34495e;
-    padding: 10px;
+    padding: 12px 15px;
     border-radius: 6px;
 }
 
 nav ul {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px 20px;
     list-style-type: none;
     padding: 0;
+    margin: 0;
+}
+
+nav ul li {
     margin: 0;
 }
 
 nav ul li a {
     color: #ffffff;
     text-decoration: none;
-    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
 }
 
 nav ul li a:hover {
+    background-color: #2c3e50;
     text-decoration: underline;
 }
 
@@ -81,6 +96,7 @@ aside.sidebar {
     height: fit-content;
 }
 
+/* Flexbox pada Main Content untuk mengatur jarak antar .card secara konsisten menggunakan gap */
 main.content {
     grid-area: content;
     display: flex;
@@ -92,27 +108,107 @@ main.content {
     background-color: #ffffff;
     border: 1px solid #dcdde1;
     padding: 20px;
-    margin-bottom: 20px;
     border-radius: 6px;
 }
 
-.skills-container {
+/* Style kotak hasil Latihan JavaScript */
+.js-box {
+    background-color: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+}
+
+.js-box:last-child {
+    margin-bottom: 0;
+}
+
+.js-box p {
+    margin: 6px 0 0 0;
+}
+
+/* Flexbox pada Form & Form Group */
+#contactForm {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.skill-badge {
-    background-color: #e2e8f0;
-    padding: 8px 14 px;
-    border-radius: 20px;
-    font-size: 0.9em;
-    font-weight: 600;
+.form-group {
+    display: flex;
+    flex-direction: column;
 }
 
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #2c3e50;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dcdde1;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+    border: 2px solid #e74c3c;
+    background-color: #fdf2f2;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.88em;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.success-message {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-weight: bold;
+    display: none;
+}
+
+.btn-submit {
+    align-self: flex-start;
+    background-color: #2c3e50;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #34495e;
+}
+
+/* Flexbox pada Footer untuk merapikan daftar kontak */
 #kontak {
     grid-area: kontak;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background-color: #2c3e50;
     color: #ffffff;
     padding: 20px;
@@ -122,11 +218,10 @@ main.content {
 
 #kontak ul {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    list-style-type: none;
-    padding: 0;
-    margin-top: 10px;
+    gap: 15px 25px;
+    margin: 10px 0 0 0;
 }
 
 #kontak a {
@@ -144,8 +239,7 @@ main.content {
         grid-template-columns: 1fr;
     }
 
-    #konatk ul {
-        flex-direction: column;
-        gap: 8px;
+    .btn-submit {
+        width: 100%;
     }
 }
