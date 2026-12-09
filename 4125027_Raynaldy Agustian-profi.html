@@ -125,33 +125,32 @@
                 </section>
 
                 <section id="kirim-pesan" class="card">
-                    <h2>Kirim Pesan</h2>
+    <h2>Kirim Pesan</h2>
 
-                    <p id="pesanSukses" class="success-message"></p>
+    <p id="pesanSukses" class="success-message"></p>
 
-                    <form id="contactForm" action="#" method="POST" novalidate>
-                        <div class="form-group">
-                            <label for="nama">Nama Lengkap:</label>
-                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda">
-                            <span id="errorNama" class="error-message"></span>
-                        </div>
+    <form id="contactForm" action="#" method="POST" novalidate>
+        <div class="form-group">
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda">
+            <small class="error"></small>
+        </div>
 
-                        <div class="form-group">
-                            <label for="email">Email:</label>
-                            <input type="email" id="email" name="email" placeholder="contoh@email.com">
-                            <span id="errorEmail" class="error-message"></span>
-                        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="contoh@email.com">
+            <small class="error"></small>
+        </div>
 
-                        <div class="form-group">
-                            <label for="pesan">Pesan:</label>
-                            <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda (minimal 10 karakter)..."></textarea>
-                            <span id="errorPesan" class="error-message"></span>
-                        </div>
+        <div class="form-group">
+            <label for="pesan">Pesan:</label>
+            <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda (minimal 10 karakter)..."></textarea>
+            <small class="error"></small>
+        </div>
 
-                        <button type="submit" class="btn-submit">Kirim</button>
-                    </form>
-                </section>
-
+        <button type="submit" class="btn-submit">Kirim</button>
+    </form>
+</section>
             </main>
 
             <footer id="kontak">

@@ -1,88 +1,95 @@
-// Ambil elemen form, input field, dan elemen pesan di halaman
-const formKontak = document.getElementById("contactForm");
-const inputNama = document.getElementById("nama");
-const inputEmail = document.getElementById("email");
-const inputPesan = document.getElementById("pesan");
+// Pastikan script berjalan setelah seluruh DOM siap agar handler selalu terpasang konsisten
+document.addEventListener("DOMContentLoaded", function () {
+    const formKontak = document.querySelector("#contactForm");
+    const inputNama = document.querySelector("#nama");
+    const inputEmail = document.querySelector("#email");
+    const inputPesan = document.querySelector("#pesan");
 
-const errorNama = document.getElementById("errorNama");
-const errorEmail = document.getElementById("errorEmail");
-const errorPesan = document.getElementById("errorPesan");
-const pesanSukses = document.getElementById("pesanSukses");
+    const errorNama = document.querySelector("#nama + .error");
+    const errorEmail = document.querySelector("#email + .error");
+    const errorPesan = document.querySelector("#pesan + .error");
+    const pesanSukses = document.querySelector("#pesanSukses");
 
-// Ketentuan 2: Validasi Nama (tampilkan pesan error di halaman jika kosong)
-function cekNama() {
-    if (inputNama.value.trim() === "") {
-        errorNama.textContent = "Nama wajib diisi!"; // Ketentuan 5: lewat textContent di halaman
-        inputNama.classList.add("input-error");
-        return false;
-    } else {
+    // 1. Validasi Nama: benar untuk semua skenario (kosong maupun hanya spasi)
+    function cekNama() {
+        const nilaiNama = inputNama.value.trim();
+        if (nilaiNama === "") {
+            errorNama.textContent = "Nama wajib diisi!";
+            inputNama.classList.add("input-error");
+            return false;
+        }
         errorNama.textContent = "";
         inputNama.classList.remove("input-error");
         return true;
     }
-}
 
-// Ketentuan 3: Validasi Email (kosong ATAU tidak mengandung karakter '@')
-function cekEmail() {
-    const nilaiEmail = inputEmail.value.trim();
-    if (nilaiEmail === "" || !nilaiEmail.includes("@")) {
-        errorEmail.textContent = "Email wajib diisi dan harus mengandung karakter '@'!"; // Ketentuan 5
-        inputEmail.classList.add("input-error");
-        return false;
-    } else {
+    // 2. Validasi Email: benar untuk semua skenario uji (kosong, tanpa '@', atau '@' di awal/akhir tanpa domain)
+    function cekEmail() {
+        const nilaiEmail = inputEmail.value.trim();
+        const posisiAt = nilaiEmail.indexOf("@");
+
+        if (nilaiEmail === "") {
+            errorEmail.textContent = "Email wajib diisi!";
+            inputEmail.classList.add("input-error");
+            return false;
+        } else if (posisiAt < 1 || posisiAt === nilaiEmail.length - 1 || nilaiEmail.includes(" ")) {
+            errorEmail.textContent = "Format email tidak valid (harus mengandung '@' dengan nama & domain, mis. nama@email.com)!";
+            inputEmail.classList.add("input-error");
+            return false;
+        }
         errorEmail.textContent = "";
         inputEmail.classList.remove("input-error");
         return true;
     }
-}
 
-// Ketentuan 4: Validasi Pesan (kosong ATAU kurang dari 10 karakter)
-function cekPesan() {
-    const nilaiPesan = inputPesan.value.trim();
-    if (nilaiPesan === "" || nilaiPesan.length < 10) {
-        errorPesan.textContent = "Pesan wajib diisi dan minimal 10 karakter!"; // Ketentuan 5
-        inputPesan.classList.add("input-error");
-        return false;
-    } else {
+    // 3. Validasi Pesan: batas panjang minimum 10 karakter konsisten + indikator sisa karakter
+    function cekPesan() {
+        const nilaiPesan = inputPesan.value.trim();
+        if (nilaiPesan === "") {
+            errorPesan.textContent = "Pesan wajib diisi!";
+            inputPesan.classList.add("input-error");
+            return false;
+        } else if (nilaiPesan.length < 10) {
+            errorPesan.textContent = `Pesan minimal 10 karakter (saat ini ${nilaiPesan.length}/10 karakter).`;
+            inputPesan.classList.add("input-error");
+            return false;
+        }
         errorPesan.textContent = "";
         inputPesan.classList.remove("input-error");
         return true;
     }
-}
 
-// Ketentuan 7: Event tambahan selain submit ('change' saat pindah field)
-inputNama.addEventListener("change", cekNama);
-inputEmail.addEventListener("change", cekEmail);
-inputPesan.addEventListener("change", cekPesan);
+    // 4. Event tambahan (nilai plus): 'change' saat pindah field & 'keyup' untuk koreksi langsung
+    inputNama.addEventListener("change", cekNama);
+    inputEmail.addEventListener("change", cekEmail);
+    inputPesan.addEventListener("change", cekPesan);
 
-// Ketentuan 1: Event listener submit pada form + event.preventDefault() di awal handler
-formKontak.addEventListener("submit", function(event) {
-    event.preventDefault(); // Mencegah reload halaman saat form disubmit
+    inputNama.addEventListener("keyup", cekNama);
+    inputEmail.addEventListener("keyup", cekEmail);
+    inputPesan.addEventListener("keyup", cekPesan);
 
-    // Sembunyikan pesan sukses sebelumnya jika user mengirim ulang
-    pesanSukses.style.display = "none";
+    // 5. Submit handler dengan preventDefault() di baris paling awal
+    formKontak.addEventListener("submit", function (event) {
+        event.preventDefault(); // Mencegah reload halaman secara konsisten
+        pesanSukses.style.display = "none";
 
-    // Jalankan validasi semua field (Ketentuan 2, 3, 4)
-    const namaValid = cekNama();
-    const emailValid = cekEmail();
-    const pesanValid = cekPesan();
+        const namaValid = cekNama();
+        const emailValid = cekEmail();
+        const pesanValid = cekPesan();
 
-    // Ketentuan 6: Jika SEMUA field valid, hapus sisa pesan error & tampilkan pesan/alert sukses
-    if (namaValid && emailValid && pesanValid) {
-        // Pastikan semua pesan error bersih
-        errorNama.textContent = "";
-        errorEmail.textContent = "";
-        errorPesan.textContent = "";
-        inputNama.classList.remove("input-error");
-        inputEmail.classList.remove("input-error");
-        inputPesan.classList.remove("input-error");
+        if (namaValid && emailValid && pesanValid) {
+            errorNama.textContent = "";
+            errorEmail.textContent = "";
+            errorPesan.textContent = "";
+            inputNama.classList.remove("input-error");
+            inputEmail.classList.remove("input-error");
+            inputPesan.classList.remove("input-error");
 
-        // Tampilkan pesan sukses di halaman & notifikasi alert
-        pesanSukses.textContent = "Pesan berhasil dikirim!";
-        pesanSukses.style.display = "block";
-        alert("Pesan berhasil dikirim!");
+            pesanSukses.textContent = "Pesan berhasil dikirim! Terima kasih telah menghubungi Raynaldy.";
+            pesanSukses.style.display = "block";
+            alert("Pesan berhasil dikirim!");
 
-        // Kosongkan kembali form
-        formKontak.reset();
-    }
+            formKontak.reset();
+        }
+    });
 });

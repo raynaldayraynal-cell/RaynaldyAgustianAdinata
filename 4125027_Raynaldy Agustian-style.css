@@ -169,7 +169,7 @@ main.content {
     background-color: #fdf2f2;
 }
 
-.error-message {
+.error {
     color: #e74c3c;
     font-size: 0.88em;
     margin-top: 5px;
